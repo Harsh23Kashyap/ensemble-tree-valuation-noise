@@ -1,0 +1,94 @@
+{
+ "paper": {
+  "title": "The Shapley Value of Classifiers in Ensemble Games",
+  "version": "arXiv 2101.02153v2",
+  "url": "https://arxiv.org/abs/2101.02153v2",
+  "pdf_sha256": "8de017de0270d2c0e5e0b0df4a080092d77df4f14c5667d8f859e3cf32b9eb46"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "3.1 to 3.2 Ensemble game and dual ensemble game definitions",
+  "4.1 Troupe algorithm (Algorithms 1 to 3)",
+  "4.2 Ensemble heterogeneity (average conditional Shapley values)",
+  "4.3 Theoretical properties (bound and runtime)",
+  "5 Experimental evaluation intro and Table 3",
+  "5.1 Precision of approximation and Table 4",
+  "5.2 Ensemble building settings and findings",
+  "5.3 Model complexity settings and findings",
+  "5.4 Identifying adversarial models and Figure 5",
+  "5.5 Scalability and Figure 6",
+  "6 Conclusions and future directions"
+ ],
+ "pages_total": 10,
+ "pages_read": 7,
+ "pages_skimmed": 3,
+ "pages_read_list": [
+  1,
+  3,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "pages_skimmed_list": [
+  2,
+  4,
+  10
+ ],
+ "figures_total": 10,
+ "figures_inspected": [
+  "Figure 5 (page 9 rendered as image; plot coordinates read from figures/adversarial.tex)",
+  "Table 3 (dataset statistics, from tables/graph_level_datasets.tex)",
+  "Table 4 (approximation error, from tables/graph_classification_table.tex)",
+  "Figure 6 (page 9 image, caption only)",
+  "Algorithms 1 to 3 (from algorithms/*.tex)"
+ ],
+ "code": {
+  "repo": "https://github.com/benedekrozemberczki/shapley",
+  "commit": "153c987a3d46c961b45bbfb6a68454946b91e1d6",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "shapley/solvers/expected_marginal_contributions.py",
+    "lines": 88
+   },
+   {
+    "path": "setup.py",
+    "lines": 58
+   },
+   {
+    "path": "README.md",
+    "lines": 115
+   },
+   {
+    "path": "LICENSE",
+    "lines": 21
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "shapley/solvers/exact_enumeration.py, multilinear_extension.py, permutation_sampler.py",
+   "reason": "not on the reproduced code path (Figure 5 uses Troupe only)"
+  },
+  {
+   "path": "Sections 2 and 3.3 (related work; MLE and MC approximations)",
+   "reason": "skimmed at express depth; no claim drawn from them"
+  },
+  {
+   "path": "Figures 3 and 4 (ensemble building; model complexity)",
+   "reason": "not the reproduced result; settings text read, plots not inspected"
+  }
+ ],
+ "open_questions": [
+  "The decision threshold gamma used for Figure 5 is not stated; 0.5 is the natural reading but is an assumption.",
+  "The exact 1,000-graph Reddit and Twitch subsets are not published; Table 3 gives only class counts and size ranges.",
+  "Figure 5 plots ensemble-game values only; whether a tree's value averages over correctly classified points (Eq. 1) or all points is not restated for this experiment.",
+  "The number of repetitions behind the Figure 5 standard errors is not stated; the error band may be across trees within one run.",
+  "Whether noise is mixed into P(y=1) once per tree and point or redrawn per noise ratio is not stated.",
+  "The Hoeffding step in the proof of Theorem 1 uses the range (2 sqrt(8/(m pi))) unsquared in the denominator; not needed for Figure 5 but noted."
+ ]
+}

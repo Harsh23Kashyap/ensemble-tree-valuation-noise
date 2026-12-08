@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["ensemble-games-prefs"],
+  "steps": [
+    {"name": "choose noise ratio 0.1", "actions": [{"click": "label.ratio:has([data-ratio='0.1'])"}], "expect": [{"text": ["#case-title", "noise ratio 0\\.1"]}, {"text": ["#cohort-values", "45 of 60"]}]},
+    {"name": "choose repetition 1001", "actions": [{"select": ["#case-seed", "1001"]}], "expect": [{"text": ["#case-title", "Seed 1001"]}]},
+    {"name": "open methods", "actions": [{"click": "#paper-details summary"}], "expect": [{"visible": "#paper-details p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["light", "dark"],
+  "minTabStops": 8
+}

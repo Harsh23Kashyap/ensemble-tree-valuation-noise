@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/ensemble-games-case-seed1000-r0.5.json"
+exit 0
+case card PASS (seed 1000, noise ratio 0.5)
+

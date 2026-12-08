@@ -1,0 +1,16 @@
+{
+ "ran": true,
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/rows.json",
+  "results/extension/summary.json",
+  "results/extension/progress.jsonl"
+ ],
+ "command": "./environment/.venv/bin/python ./scripts/run_extension.py",
+ "started": "2026-12-06T00:18:15+05:30",
+ "finished": "2026-12-06T00:18:24+05:30",
+ "receipts": 1,
+ "receipt_paths": [
+  "results/receipts/extension-run.json.gz"
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "pairs": [
+  {
+   "name": "body text light",
+   "fg": "#1f2420",
+   "bg": "#f6f3ec",
+   "kind": "text"
+  },
+  {
+   "name": "muted text light",
+   "fg": "#535a52",
+   "bg": "#f6f3ec",
+   "kind": "text"
+  },
+  {
+   "name": "accent text light",
+   "fg": "#9a4600",
+   "bg": "#f6f3ec",
+   "kind": "text"
+  },
+  {
+   "name": "accent marks light",
+   "fg": "#c25a00",
+   "bg": "#f6f3ec",
+   "kind": "ui"
+  },
+  {
+   "name": "text on panel light",
+   "fg": "#1f2420",
+   "bg": "#ece6d8",
+   "kind": "text"
+  },
+  {
+   "name": "muted on panel light",
+   "fg": "#4d544c",
+   "bg": "#ece6d8",
+   "kind": "text"
+  },
+  {
+   "name": "button text light",
+   "fg": "#f6f3ec",
+   "bg": "#1f2420",
+   "kind": "text"
+  },
+  {
+   "name": "chart dots light",
+   "fg": "#6b7169",
+   "bg": "#f6f3ec",
+   "kind": "ui"
+  },
+  {
+   "name": "focus ring light",
+   "fg": "#9a4600",
+   "bg": "#f6f3ec",
+   "kind": "ui"
+  },
+  {
+   "name": "body text dark",
+   "fg": "#ece8de",
+   "bg": "#171a17",
+   "kind": "text"
+  },
+  {
+   "name": "muted text dark",
+   "fg": "#aab0a6",
+   "bg": "#171a17",
+   "kind": "text"
+  },
+  {
+   "name": "accent text dark",
+   "fg": "#ffa35a",
+   "bg": "#171a17",
+   "kind": "text"
+  },
+  {
+   "name": "accent marks dark",
+   "fg": "#ff8a2a",
+   "bg": "#171a17",
+   "kind": "ui"
+  },
+  {
+   "name": "text on panel dark",
+   "fg": "#ece8de",
+   "bg": "#232823",
+   "kind": "text"
+  },
+  {
+   "name": "muted on panel dark",
+   "fg": "#aab0a6",
+   "bg": "#232823",
+   "kind": "text"
+  },
+  {
+   "name": "button text dark",
+   "fg": "#171a17",
+   "bg": "#ece8de",
+   "kind": "text"
+  },
+  {
+   "name": "chart dots dark",
+   "fg": "#8d948a",
+   "bg": "#171a17",
+   "kind": "ui"
+  },
+  {
+   "name": "focus ring dark",
+   "fg": "#ffa35a",
+   "bg": "#171a17",
+   "kind": "ui"
+  },
+  {
+   "name": "tag text on accent fill light",
+   "fg": "#1f2420",
+   "bg": "#e06a00",
+   "kind": "text"
+  },
+  {
+   "name": "tag text on accent fill dark",
+   "fg": "#171a17",
+   "bg": "#ff8a2a",
+   "kind": "text"
+  }
+ ]
+}

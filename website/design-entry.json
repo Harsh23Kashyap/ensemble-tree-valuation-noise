@@ -1,0 +1,9 @@
+{
+ "slug": "ensemble-tree-valuation-noise",
+ "institution": "University of Edinburgh",
+ "area": "machine learning: data valuation of ensemble members (Shapley value of classifiers)",
+ "accent": "#e06a00",
+ "type_pairing": "Big Caslon headings / Gill Sans text / Menlo figures",
+ "archetype": "tree-tag survey split: question and the paper beside our verdict",
+ "signature": "crossover strip: 60 repetitions per noise ratio, the AUROC difference with its interval, one tagged case"
+}

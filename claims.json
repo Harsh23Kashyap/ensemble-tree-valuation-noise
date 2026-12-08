@@ -1,0 +1,179 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "At a noise ratio of 0.5, the Brier score separated the 10 corrupted trees from the 10 clean trees better than the Troupe value: the AUROC difference was 0.137 (97.5% interval 0.099 to 0.175), positive in 53 of 60 repetitions.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/summary/0.5/D_mean",
+    "results/extension/summary.json#/summary/0.5/ci97_5",
+    "results/extension/summary.json#/summary/0.5/n_pos",
+    "results/extension-validation.json#/passed"
+   ],
+   "display_values": [
+    "0.5",
+    "10",
+    "10",
+    "0.137",
+    "97.5",
+    "0.099",
+    "0.175",
+    "53",
+    "60"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "At a noise ratio of 0.1, the Troupe value separated corrupted trees better: the AUROC difference was -0.058 (97.5% interval -0.083 to -0.033), negative in 45 of 60 repetitions.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/summary/0.1/D_mean",
+    "results/extension/summary.json#/summary/0.1/ci97_5",
+    "results/extension/summary.json#/summary/0.1/n_neg"
+   ],
+   "display_values": [
+    "0.1",
+    "-0.058",
+    "97.5",
+    "-0.083",
+    "-0.033",
+    "45",
+    "60"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Mean AUROC at a noise ratio of 0.5 was 0.723 for the Troupe value, 0.861 for the negative Brier score and 0.759 for per-tree accuracy, over 60 repetitions.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/rows.json"
+   ],
+   "display_values": [
+    "0.5",
+    "0.723",
+    "0.861",
+    "0.759",
+    "60"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "With no corruption the AUROC difference was 0.001 (97.5% interval -0.025 to 0.026); at a noise ratio of 0.2 it was -0.071 (97.5% interval -0.098 to -0.044).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/summary/0.0/D_mean",
+    "results/extension/summary.json#/summary/0.0/ci97_5",
+    "results/extension/summary.json#/summary/0.2/D_mean",
+    "results/extension/summary.json#/summary/0.2/ci97_5"
+   ],
+   "display_values": [
+    "0.001",
+    "97.5",
+    "-0.025",
+    "0.026",
+    "0.2",
+    "-0.071",
+    "-0.098",
+    "-0.044"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The preregistered mechanism check averaged 1.62 at a noise ratio of 0.5 and -0.07 at 0.1, ordered as the protocol expected (above 1 and below 1).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/summary/0.5/mechanism_ratio_mean",
+    "results/extension/summary.json#/summary/0.1/mechanism_ratio_mean"
+   ],
+   "display_values": [
+    "1.62",
+    "0.5",
+    "-0.07",
+    "0.1",
+    "1"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The Figure 5 ordering, base trees above corrupted trees in mean Troupe value at a noise ratio of 0.5, held in 59 of 60 repetitions (0.0516 versus 0.0484 on average).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/rows.json",
+    "results/extension-validation.json#/checks"
+   ],
+   "display_values": [
+    "5",
+    "0.5",
+    "59",
+    "60",
+    "0.0516",
+    "0.0484"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The gap in mean Troupe value at a noise ratio of 0.5 was 0.0029 and 0.0046 on 2 development samples, 5 to 9 times smaller than the reported 0.0251; this is a difference in setup (feature extractor, per-tree feature draw, gamma 0.5 not stated in the paper), and its causes were not tested.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/dev-seed0.json",
+    "results/baseline/dev-seed1.json",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "0.5",
+    "0.0029",
+    "0.0046",
+    "2",
+    "5",
+    "9",
+    "0.0251",
+    "0.5"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun reproduced 4,832 values to within 1e-9 with 0 differences, and an independent validator recomputed every summary value and rejected 5 of 5 planted corruptions.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json",
+    "results/extension-validation.json"
+   ],
+   "display_values": [
+    "4,832",
+    "1e-9",
+    "0",
+    "5",
+    "5"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Each repetition drew 1,000 Reddit graphs from a held-out pool of 8,000, trained 20 depth-4 trees on 500 and valued them on the other 500, with 10 trees corrupted.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "1,000",
+    "8,000",
+    "20",
+    "4",
+    "500",
+    "500",
+    "10"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The Twitch panel of Figure 5 and the causes of the magnitude gap are unrun.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "5"
+   ]
+  }
+ ]
+}

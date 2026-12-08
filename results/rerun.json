@@ -1,0 +1,38 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked venv (environment/.venv, environment/uv.lock), no new build; python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX set to an empty directory; the producer keeps no data cache",
+ "commands": [
+  "./environment/.venv/bin/python -B ./scripts/rerun_clean.py"
+ ],
+ "methods_rerun": [
+  "Troupe value AUROC",
+  "negative Brier AUROC (control)",
+  "accuracy AUROC (secondary)",
+  "mechanism ratio",
+  "Figure 5 base and adversarial means"
+ ],
+ "ratios_rerun": [
+  0.1,
+  0.5,
+  0.0,
+  0.2
+ ],
+ "seeds_rerun": "1000 to 1059",
+ "rerun_dir": "results/rerun-1/results/extension",
+ "compared": [
+  "rows.json: every field of 240 rows",
+  "summary.json: summary (every ratio and field)",
+  "progress.jsonl: every field of 240 lines"
+ ],
+ "n_leaf_values_compared": 4832,
+ "excluded_fields": [
+  "summary.json seconds (timing)"
+ ],
+ "tolerances": {
+  "floats": "absolute 1e-9 (PROTOCOL.md Rerun tolerance)",
+  "integers and keys": "exact"
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0
+}

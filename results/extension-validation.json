@@ -1,0 +1,223 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/rows.json": "2841814474a3920949cfe7a175756b8ee9f27962e2caacf0a19327ced7269efb",
+  "results/extension/progress.jsonl": "3e1a64aac3242ea98d1699cbed6b07c4fa0b86bfd5833021b69e895ecf0c503c",
+  "results/extension/summary.json": "8166c81ab54ad2e483f973571a61799e026fea7f7f84857f0d7626b073e74963",
+  "results/receipts/extension-run.json.gz": "4f9777a5a4bcdbf3b38584200ff92398031867773012f01f5c6a67ef218fd24f",
+  "results/freeze.json": "72e8a76e52c67262446bceb915f1fe6ababef735ef67070bf9757ba6cd6e9716",
+  "PROTOCOL.md": "b6a941af4cc3ff0e3cea3f1ac2950bdcaad4b2cb9c18e983fa617d9ed0c49575"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "rows.json equals progress.jsonl line by line",
+   "ok": true,
+   "detail": "240 rows, 240 progress lines"
+  },
+  {
+   "name": "membership: 240 rows, seeds 1000 to 1059, each ratio once",
+   "ok": true,
+   "detail": "240 distinct (seed, r) of 240"
+  },
+  {
+   "name": "order: seed-major, ratios 0.1, 0.5, 0.0, 0.2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "AUROC in [0, 1] on the 1/200 grid of 10 x 10 tree pairs with half-credit ties",
+   "ok": true,
+   "detail": "0 bad values"
+  },
+  {
+   "name": "n_valued = 500 and 0 <= n_correct <= 500",
+   "ok": true,
+   "detail": "0 bad rows"
+  },
+  {
+   "name": "identity: normalised Troupe values over 20 trees sum to 1 (10 base + 10 adv means)",
+   "ok": true,
+   "detail": "0 rows off"
+  },
+  {
+   "name": "identity: mechanism ratio is 0 at r = 0",
+   "ok": true,
+   "detail": "0 rows off"
+  },
+  {
+   "name": "recomputed summary matches summary.json (counts exact, means and SE 1e-12 relative, interval ends within z rounding)",
+   "ok": true,
+   "detail": "largest interval-end difference 4.63e-08 from z = 2.2414 versus 2.24140273"
+  },
+  {
+   "name": "receipt stdout equals summary.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "discordant floor: at least 10 of 60 nonzero D at each ratio",
+   "ok": true,
+   "detail": "r=0.1: 57/60, r=0.5: 60/60, r=0.0: 56/60, r=0.2: 59/60"
+  },
+  {
+   "name": "Figure 5 ordering fails in at most 30 of 60 at r = 0.5",
+   "ok": true,
+   "detail": "1 of 60 fail"
+  },
+  {
+   "name": "dataset hash graphs.json matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "7639a22cdbbee2b45c1009eac3ef855be6c0a68d2bd3ece6ac8e13a48ff1f112"
+  },
+  {
+   "name": "dataset hash target.csv matches FEASIBILITY.md",
+   "ok": true,
+   "detail": "97bbd30f7daf30ceb8a42a953c2de1ffe95c17c74bf40df985c8059db6a77fe2"
+  },
+  {
+   "name": "sealed files unchanged (freeze.json)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt input hashes equal sealed hashes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt exit code 0",
+   "ok": true
+  },
+  {
+   "name": "primary target: 97.5% interval above 0 at r = 0.5 and below 0 at r = 0.1",
+   "ok": true,
+   "detail": "r=0.5 [0.09926836572497363, 0.17539830094169304], r=0.1 [-0.08273157590966024, -0.03293509075700644]"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two seeds' r = 0.1 rows",
+   "rejected": true,
+   "failed_checks": [
+    "order: seed-major, ratios 0.1, 0.5, 0.0, 0.2"
+   ]
+  },
+  {
+   "name": "score change: one Troupe AUROC lowered by 0.005",
+   "rejected": true,
+   "failed_checks": [
+    "recomputed summary matches summary.json (counts exact, means and SE 1e-12 relative, interval ends within z rounding)"
+   ]
+  },
+  {
+   "name": "membership change: seed 1059 replaced by 1060",
+   "rejected": true,
+   "failed_checks": [
+    "membership: 240 rows, seeds 1000 to 1059, each ratio once",
+    "order: seed-major, ratios 0.1, 0.5, 0.0, 0.2",
+    "recomputed summary matches summary.json"
+   ]
+  },
+  {
+   "name": "label flip: Troupe and Brier AUROC swapped in one row",
+   "rejected": true,
+   "failed_checks": [
+    "recomputed summary matches summary.json (counts exact, means and SE 1e-12 relative, interval ends within z rounding)"
+   ]
+  },
+  {
+   "name": "label flip: r labels 0.1 and 0.5 swapped in one repetition",
+   "rejected": true,
+   "failed_checks": [
+    "order: seed-major, ratios 0.1, 0.5, 0.0, 0.2",
+    "recomputed summary matches summary.json (counts exact, means and SE 1e-12 relative, interval ends within z rounding)"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "0.5": {
+    "D_mean": 0.13733333333333334,
+    "ci97_5": [
+     0.09926836572497363,
+     0.17539830094169304
+    ],
+    "n_pos": 53,
+    "n_neg": 7
+   },
+   "0.1": {
+    "D_mean": -0.057833333333333334,
+    "ci97_5": [
+     -0.08273157590966024,
+     -0.03293509075700644
+    ],
+    "n_pos": 12,
+    "n_neg": 45
+   }
+  },
+  "all_ratios": {
+   "0.1": {
+    "n": 60,
+    "D_mean": -0.057833333333333334,
+    "D_se": 0.01110833063138633,
+    "ci97_5": [
+     -0.08273157590966024,
+     -0.03293509075700644
+    ],
+    "n_pos": 12,
+    "n_neg": 45,
+    "mechanism_ratio_mean": -0.06886637268530009,
+    "n_nonzero": 57,
+    "fig5_order_fail": 22
+   },
+   "0.5": {
+    "n": 60,
+    "D_mean": 0.13733333333333334,
+    "D_se": 0.01698265427250286,
+    "ci97_5": [
+     0.09926836572497363,
+     0.17539830094169304
+    ],
+    "n_pos": 53,
+    "n_neg": 7,
+    "mechanism_ratio_mean": 1.624569409258991,
+    "n_nonzero": 60,
+    "fig5_order_fail": 1
+   },
+   "0.0": {
+    "n": 60,
+    "D_mean": 0.0008333333333333289,
+    "D_se": 0.011424751766188212,
+    "ci97_5": [
+     -0.02477413643761036,
+     0.026440803104277016
+    ],
+    "n_pos": 28,
+    "n_neg": 28,
+    "mechanism_ratio_mean": 0.0,
+    "n_nonzero": 56,
+    "fig5_order_fail": 34
+   },
+   "0.2": {
+    "n": 60,
+    "D_mean": -0.07116666666666667,
+    "D_se": 0.011977124303911063,
+    "ci97_5": [
+     -0.09801222575031643,
+     -0.04432110758301692
+    ],
+    "n_pos": 13,
+    "n_neg": 46,
+    "mechanism_ratio_mean": 0.0591573818979466,
+    "n_nonzero": 59,
+    "fig5_order_fail": 12
+   }
+  },
+  "z": 2.2414027276049464
+ },
+ "not_checked": [
+  "per-tree values (not saved by the runner); AUROCs are checked for range, grid and the D recomputation only",
+  "the pool split and sampling (the permutation generator is not stated in PROTOCOL.md); covered by the clean rerun"
+ ]
+}

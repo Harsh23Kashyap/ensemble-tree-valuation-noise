@@ -1,0 +1,11 @@
+[project]
+name = "troupe-repro"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "numpy==1.26.4",
+  "scipy==1.13.1",
+  "scikit-learn==1.5.2",
+  "networkx==3.3",
+  "pytest==8.3.3",
+]
