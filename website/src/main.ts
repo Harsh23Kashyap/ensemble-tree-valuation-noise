@@ -74,7 +74,8 @@ function render(data: Data): void {
   <section class="hero" aria-labelledby="question">
     <div class="hero-paper">
       <p class="kicker">An independent study of Rozemberczki and Sarkar, CIKM</p>
-      <h1 id="question">Does the Troupe value spot corrupted trees better than a plain Brier score?</h1>
+      <h1 id="question">Which score spots corrupted trees at low and high noise?</h1>
+      <p><strong>Troupe value performed better at 10% corruption, and Brier score performed better at 50% in the same benchmark.</strong></p>
       <h2>What the paper showed</h2>
       <p>The Shapley Value of Classifiers in Ensemble Games treats an ensemble as a voting game and gives each member model a Shapley-style score, the Troupe value. In its Figure 5, on Reddit thread graphs, trees whose probabilities were mixed with uniform noise received lower Troupe values than clean trees, and the gap grew with the noise ratio.</p>
       <p>We asked a narrower question: as a detector of the corrupted trees, does the Troupe value beat the simplest per-tree score that uses the same probabilities and labels?</p>

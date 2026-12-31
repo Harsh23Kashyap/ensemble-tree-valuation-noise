@@ -1,5 +1,7 @@
 # Troupe value versus Brier score for spotting corrupted trees
 
+[Open the interactive study](https://harsh23kashyap.github.io/ensemble-tree-valuation-noise/)
+
 This project reproduces one experiment from The Shapley Value of Classifiers in Ensemble Games (Rozemberczki and Sarkar, CIKM 2021, arXiv 2101.02153v2) and tests one follow-up question on the same setup.
 
 ## Question
