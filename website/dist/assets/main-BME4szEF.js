@@ -8,7 +8,7 @@
       <p>The Shapley Value of Classifiers in Ensemble Games treats an ensemble as a voting game and gives each member model a Shapley-style score, the Troupe value. In its Figure 5, on Reddit thread graphs, trees whose probabilities were mixed with uniform noise received lower Troupe values than clean trees, and the gap grew with the noise ratio.</p>
       <p>We asked a narrower question: as a detector of the corrupted trees, does the Troupe value beat the simplest per-tree score that uses the same probabilities and labels?</p>
     </div>
-    <div class="hero-verdict panel" aria-labelledby="verdict-title">
+    <div class="hero-verdict panel" role="group" aria-labelledby="verdict-title">
       <h2 id="verdict-title">Our test on Reddit graphs, 10 of 20 trees corrupted</h2>
       <h3>At noise ratio 0.5: the Brier score was ahead</h3>
       <p>${h(e,"C1")}</p>
